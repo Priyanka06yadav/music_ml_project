@@ -1,4 +1,4 @@
-# 🎵 Music Pattern Analysis
+# 🎵 AI Music Marketing Intelligence System
 
 End-to-end ML project that analyses Spotify audio features to:
 
