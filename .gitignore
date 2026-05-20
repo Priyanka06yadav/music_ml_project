@@ -1,0 +1,37 @@
+# Virtualenv
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Large model artifacts (regenerable via mlflow_tracking/train.py)
+models/rf_hit.pkl
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+.env.*
+*.key
+*.pem
+credentials*
+secrets*

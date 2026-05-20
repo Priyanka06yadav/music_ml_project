@@ -1,0 +1,48 @@
+version: "3.9"
+
+services:
+
+  # MLflow Tracking Server
+  mlflow:
+    image: python:3.11-slim
+    command: >
+      bash -c "pip install mlflow && mlflow server
+               --host 0.0.0.0 --port 5000
+               --backend-store-uri sqlite:///mlflow.db
+               --default-artifact-root ./mlruns"
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_data:/mlflow
+
+  # FastAPI Backend 
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_DIR=models
+    depends_on:
+      - mlflow
+    volumes:
+      - ./models:/app/models   # hot-reload models without rebuild
+
+  # Streamlit Dashboard
+  dashboard:
+    image: python:3.11-slim
+    command: >
+      bash -c "pip install streamlit requests pandas &&
+               streamlit run streamlit_app/dashboard.py
+               --server.port 8501 --server.address 0.0.0.0"
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./streamlit_app:/app/streamlit_app
+    working_dir: /app
+    environment:
+      - API_URL=http://api:8000
+    depends_on:
+      - api
+
+volumes:
+  mlflow_data:
