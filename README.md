@@ -8,7 +8,6 @@ End-to-end ML project that analyses Spotify audio features to:
 
 The project is served via a **FastAPI** backend, a **Streamlit** dashboard, and tracked with **MLflow**. Everything is containerised with Docker Compose.
 
----
 
 ## 🗂️ Project Structure
 
@@ -29,7 +28,6 @@ music_ml_project/
 └── .gitignore
 ```
 
----
 
 ## 🚀 Quick Start
 
@@ -86,7 +84,6 @@ streamlit run streamlit_app/dashboard.py
 
 Open [http://localhost:8501](http://localhost:8501).
 
----
 
 ## 🐳 Run with Docker Compose
 
@@ -104,7 +101,6 @@ docker-compose up --build
 
 > Note: the `api` service expects trained models in `./models/`. Run `python mlflow_tracking/train.py` first (locally or inside the container).
 
----
 
 ## 🔌 API Endpoints
 
@@ -125,8 +121,6 @@ curl -X POST http://localhost:8000/predict/hit \
           "tempo":120,"acousticness":0.1,"speechiness":0.05}'
 ```
 
----
-
 ## 🧠 Models
 
 | Model                  | Purpose                          | Key params                       |
@@ -136,13 +130,11 @@ curl -X POST http://localhost:8000/predict/hit \
 
 All training runs are tracked in MLflow with parameters, metrics (ROC-AUC, F1, precision, recall), and model artifacts.
 
----
 
 ## 📦 Dataset
 
 [Spotify Tracks Dataset](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset) — downloaded automatically by `kagglehub` during training. No Kaggle credentials are needed for this public dataset.
 
----
 
 ## 🛠️ Tech Stack
 
